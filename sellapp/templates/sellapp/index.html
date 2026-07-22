@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peace Tacos</title>
+    <style>
+        :root {
+            --bg: #f8f5f2;
+            --white: #ffffff;
+            --dark: #333;
+            --text: #2b211a;
+            --accent: #b04609;
+            --accent-soft: #f6e6d7;
+            --card: #ffffff;
+            --border: rgba(99, 64, 36, 0.12);
+            --shadow: 0 20px 45px rgba(34, 30, 21, 0.08);
+            font-family: Inter, Arial, sans-serif;
+        }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: var(--bg); color: var(--text); }
+        a { text-decoration: none; color: inherit; }
+        .page { max-width: 1200px; margin: 0 auto; padding: 32px 24px; }
+        .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 40px; }
+        .brand { font-size: 1.5rem; font-weight: 800; color: var(--accent); }
+        .menu { display: flex; gap: 24px; font-size: 0.95rem; }
+        .menu a { color: #61504b; font-weight: 500; }
+        .menu a.active { color: var(--accent); border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+        .nav-right { display: flex; align-items: center; gap: 14px; }
+        .search { display: flex; align-items: center; gap: 10px; background: var(--white); border: 1px solid var(--border); border-radius: 999px; padding: 10px 18px; min-width: 260px; }
+        .search input { border: none; outline: none; background: transparent; width: 100%; font-size: 0.95rem; }
+        .btn-primary { background: var(--accent); color: white; border: none; padding: 12px 22px; border-radius: 999px; cursor: pointer; font-weight: 700; }
+        .hero { text-align: center; padding: 48px 0 36px; }
+        .hero h1 { font-size: clamp(2.6rem, 4vw, 4rem); margin: 0; letter-spacing: -0.03em; }
+        .hero p { margin: 18px auto 0; max-width: 520px; font-size: 1.05rem; color: #655449; }
+        .hero .hero-buttons { display: inline-flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+        .hero .pill { border: 1px solid #d9b293; color: #7a553e; background: var(--accent-soft); padding: 11px 20px; border-radius: 999px; font-weight: 600; }
+        .content { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(320px, 1fr); gap: 28px; }
+        .section-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+        .section-heading h2 { margin: 0; font-size: 1.35rem; }
+        .filters { display: flex; gap: 10px; flex-wrap: wrap; }
+        .filter { border: 1px solid var(--border); background: var(--white); color: #6d5548; padding: 8px 16px; border-radius: 999px; font-size: 0.95rem; cursor: pointer; }
+        .filter.active { background: var(--accent); color: white; border-color: transparent; }
+        .cards { display: grid; grid-template-columns: repeat( auto-fit, minmax(220px, 1fr) ); gap: 18px; }
+        .card { background: var(--white); border-radius: 24px; box-shadow: var(--shadow); overflow: hidden; border: 1px solid rgba(0,0,0,0.03); }
+        .card-img { height: 180px; background-size: cover; background-position: center; }
+        .card-body { padding: 20px; }
+        .card-title { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin: 0 0 12px; font-size: 1rem; font-weight: 700; }
+        .price { color: var(--accent); font-weight: 700; }
+        .card-text { margin: 0 0 18px; color: #6f5c52; line-height: 1.6; font-size: 0.95rem; }
+        .card button { width: 100%; border: none; background: var(--accent); color: white; padding: 12px 0; border-radius: 14px; font-weight: 700; cursor: pointer; }
+        .status-badge { position: absolute; top: 16px; left: 16px; background: #b43400; color: white; padding: 7px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
+        .card-wrapper { position: relative; }
+        .order-panel { background: var(--white); border-radius: 24px; padding: 26px; border: 1px solid rgba(99, 64, 36, 0.12); box-shadow: var(--shadow); min-height: 520px; display: flex; flex-direction: column; }
+        .order-panel h3 { margin: 0 0 14px; font-size: 1.05rem; }
+        .order-empty { flex: 1; display: grid; place-items: center; color: #8c776a; }
+        .order-empty .icon { font-size: 2rem; margin-bottom: 16px; }
+        .order-summary { margin-top: auto; }
+        .order-summary .line { display: flex; justify-content: space-between; color: #6f5c52; margin-bottom: 10px; }
+        .order-summary .total { font-weight: 800; color: var(--text); font-size: 1.05rem; }
+        .checkout { width: 100%; border: none; background: var(--accent); color: white; padding: 14px; border-radius: 14px; font-size: 1rem; font-weight: 700; cursor: pointer; margin-top: 20px; }
+        .footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; align-items: center; padding: 24px 0 0; color: #7d6858; border-top: 1px solid rgba(99, 64, 36, 0.12); margin-top: 40px; }
+        .footer-links { display: flex; gap: 18px; flex-wrap: wrap; font-size: 0.95rem; }
+        .footer-links a { color: #9a7a61; }
+        @media (max-width: 900px) {
+            .content { grid-template-columns: 1fr; }
+            .nav { flex-wrap: wrap; gap: 18px; }
+            .hero { padding: 26px 0 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <header class="nav">
+            <div class="brand">Peace Tacos</div>
+            <nav class="menu">
+                <a class="active" href="#">Menu</a>
+                <a href="#">Locations</a>
+                <a href="#">Our Story</a>
+                <a href="#">Rewards</a>
+            </nav>
+            <div class="nav-right">
+                <div class="search">
+                    <span>🔎</span>
+                    <input type="text" placeholder="Find your flavor...">
+                </div>
+                <button class="btn-primary">Order Now</button>
+            </div>
+        </header>
+
+        <section class="hero">
+            <h1>Peace Tacos <span>🌮</span></h1>
+            <p>Spreading peace, one taco at a time.</p>
+            <div class="hero-buttons">
+                <span class="pill">Fresh Ingredients</span>
+                <span class="pill">Authentic Recipes</span>
+            </div>
+        </section>
+
+        <main class="content">
+            <section>
+                <div class="section-heading">
+                    <h2>Today's Selection</h2>
+                    <div class="filters">
+                        <span class="filter active">All</span>
+                        <span class="filter">Vegan</span>
+                        <span class="filter">Spicy</span>
+                    </div>
+                </div>
+
+                <div class="cards">
+                    <div class="card">
+                        <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1552332386-f8dd00dc2f85?auto=format&fit=crop&w=700&q=80');"></div>
+                        <div class="card-body">
+                            <div class="card-title"><span>Al Pastor Classic</span><span class="price">$4.50</span></div>
+                            <p class="card-text">Slow-roasted marinated pork with pineapple and salsa verde.</p>
+                            <button>Add to Order</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-wrapper">
+                            <div class="status-badge">Spicy</div>
+                            <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1559628233-olk?auto=format&fit=crop&w=700&q=80');"></div>
+                        </div>
+                        <div class="card-body">
+                            <div class="card-title"><span>The Inferno Carnitas</span><span class="price">$5.25</span></div>
+                            <p class="card-text">Double-cooked pork with our signature habanero kick.</p>
+                            <button>Add to Order</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1552332079-2d919f8d4ca2?auto=format&fit=crop&w=700&q=80');"></div>
+                        <div class="card-body">
+                            <div class="card-title"><span>Baja Bliss Shrimp</span><span class="price">$5.75</span></div>
+                            <p class="card-text">Tempura shrimp with purple cabbage slaw and lime crema.</p>
+                            <button>Add to Order</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1532635228-81e1ec1a6dda?auto=format&fit=crop&w=700&q=80');"></div>
+                        <div class="card-body">
+                            <div class="card-title"><span>Peaceful Poblano</span><span class="price">$4.25</span></div>
+                            <p class="card-text">Roasted poblano peppers and wild mushrooms (V).</p>
+                            <button>Add to Order</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=80');"></div>
+                        <div class="card-body">
+                            <div class="card-title"><span>Midnight Barbacoa</span><span class="price">$5.50</span></div>
+                            <p class="card-text">Beef cheek slow-cooked for 12 hours with dried chilies.</p>
+                            <button>Add to Order</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1627308595229-7830a5c91f9f?auto=format&fit=crop&w=700&q=80');"></div>
+                        <div class="card-body">
+                            <div class="card-title"><span>Asada Sunset</span><span class="price">$5.00</span></div>
+                            <p class="card-text">Char-grilled steak with radish and lime–infused guac.</p>
+                            <button>Add to Order</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <aside class="order-panel">
+                <h3>Your Order</h3>
+                <div class="order-empty">
+                    <div>
+                        <div class="icon">🍔</div>
+                        <p>Your cart is feeling light...</p>
+                    </div>
+                </div>
+                <div class="order-summary">
+                    <div class="line"><span>Subtotal</span><span>$0.00</span></div>
+                    <div class="line total"><span>Total</span><span>$0.00</span></div>
+                    <button class="checkout">Checkout Now</button>
+                </div>
+            </aside>
+        </main>
+
+        <footer class="footer">
+            <div><strong>Peace Tacos</strong> © 2024 Peace Tacos. Spreading peace one taco at a time.</div>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Nutrition</a>
+                <a href="#">Contact Us</a>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
