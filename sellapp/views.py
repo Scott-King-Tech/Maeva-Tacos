@@ -5,3 +5,7 @@ from django.shortcuts import render
 
 def index(request):
     return render(request, 'sellapp/index.html')
+
+def menu(request):
+    tacos = Tacos.objects.all()
+    return render(request, 'sellapp/menu.html', {'tacos': tacos})

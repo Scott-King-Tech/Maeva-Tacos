@@ -89,7 +89,7 @@
         </header>
 
         <section class="hero">
-            <h1>Peace Tacos <span>🌮</span></h1>
+            <h1>Maeva Tacos <span>🌮</span></h1>
             <p>Spreading peace, one taco at a time.</p>
             <div class="hero-buttons">
                 <span class="pill">Fresh Ingredients</span>
@@ -98,90 +98,64 @@
         </section>
 
         <main class="content">
-            <section>
-                <div class="section-heading">
-                    <h2>Today's Selection</h2>
-                    <div class="filters">
-                        <span class="filter active">All</span>
-                        <span class="filter">Vegan</span>
-                        <span class="filter">Spicy</span>
+
+            {% if tacos %}
+                <section>
+                    <div class="section-heading">
+                        <h2>Today's Selection</h2>
+                        <div class="filters">
+                            <span class="filter active">All</span>
+                            <span class="filter">Vegan</span>
+                            <span class="filter">Spicy</span>
+                        </div>
                     </div>
+                            
+                    <div class="cards">
+                        {% for taco in tacos %}
+
+                        <div class="card">
+                            <div class="card-img" style="background-image: url('{{ taco.image.url }}');"></div>
+                            <div class="card-body">
+                                <div class="card-title"><span>{{ taco.name }}</span><span class="price">{{ taco.price }}</span></div>
+                                <p class="card-text">{{ taco.description }}</p>
+                                <button>Add to Order</button>
+                            </div>
+                        </div>
+
+                        {% endfor %}    
+
+                    </div>
+                </section>
+
+            {% endif %}
+
+            {% if tacos %}
+
+                <aside class="order-panel">
+                    <h3>Your Order</h3>
+                    <div class="order-empty">
+                        <div>
+                            <div class="icon">🍔</div>
+                            <p>Your cart is feeling light...</p>
+                        </div>
+                    </div>
+                    <div class="order-summary">
+                        <div class="line"><span>Subtotal</span><span>$0.00</span></div>
+                        <div class="line total"><span>Total</span><span>$0.00</span></div>
+                        <button class="checkout">Checkout Now</button>
+                    </div>
+                </aside>
+            
+            {% else %}
+                
+                <div class="empty-menu">
+                    <p>🌮 No tacos available right now!</p>
+                    <p>Check back soon for delicious new additions.</p>
                 </div>
+            {% endif %}
 
-                <div class="cards">
-                    <div class="card">
-                        <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1552332386-f8dd00dc2f85?auto=format&fit=crop&w=700&q=80');"></div>
-                        <div class="card-body">
-                            <div class="card-title"><span>Al Pastor Classic</span><span class="price">$4.50</span></div>
-                            <p class="card-text">Slow-roasted marinated pork with pineapple and salsa verde.</p>
-                            <button>Add to Order</button>
-                        </div>
-                    </div>
+                
 
-                    <div class="card">
-                        <div class="card-wrapper">
-                            <div class="status-badge">Spicy</div>
-                            <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1559628233-olk?auto=format&fit=crop&w=700&q=80');"></div>
-                        </div>
-                        <div class="card-body">
-                            <div class="card-title"><span>The Inferno Carnitas</span><span class="price">$5.25</span></div>
-                            <p class="card-text">Double-cooked pork with our signature habanero kick.</p>
-                            <button>Add to Order</button>
-                        </div>
-                    </div>
-
-                    <div class="card">
-                        <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1552332079-2d919f8d4ca2?auto=format&fit=crop&w=700&q=80');"></div>
-                        <div class="card-body">
-                            <div class="card-title"><span>Baja Bliss Shrimp</span><span class="price">$5.75</span></div>
-                            <p class="card-text">Tempura shrimp with purple cabbage slaw and lime crema.</p>
-                            <button>Add to Order</button>
-                        </div>
-                    </div>
-
-                    <div class="card">
-                        <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1532635228-81e1ec1a6dda?auto=format&fit=crop&w=700&q=80');"></div>
-                        <div class="card-body">
-                            <div class="card-title"><span>Peaceful Poblano</span><span class="price">$4.25</span></div>
-                            <p class="card-text">Roasted poblano peppers and wild mushrooms (V).</p>
-                            <button>Add to Order</button>
-                        </div>
-                    </div>
-
-                    <div class="card">
-                        <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=80');"></div>
-                        <div class="card-body">
-                            <div class="card-title"><span>Midnight Barbacoa</span><span class="price">$5.50</span></div>
-                            <p class="card-text">Beef cheek slow-cooked for 12 hours with dried chilies.</p>
-                            <button>Add to Order</button>
-                        </div>
-                    </div>
-
-                    <div class="card">
-                        <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1627308595229-7830a5c91f9f?auto=format&fit=crop&w=700&q=80');"></div>
-                        <div class="card-body">
-                            <div class="card-title"><span>Asada Sunset</span><span class="price">$5.00</span></div>
-                            <p class="card-text">Char-grilled steak with radish and lime–infused guac.</p>
-                            <button>Add to Order</button>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <aside class="order-panel">
-                <h3>Your Order</h3>
-                <div class="order-empty">
-                    <div>
-                        <div class="icon">🍔</div>
-                        <p>Your cart is feeling light...</p>
-                    </div>
-                </div>
-                <div class="order-summary">
-                    <div class="line"><span>Subtotal</span><span>$0.00</span></div>
-                    <div class="line total"><span>Total</span><span>$0.00</span></div>
-                    <button class="checkout">Checkout Now</button>
-                </div>
-            </aside>
         </main>
 
         <footer class="footer">
