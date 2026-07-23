@@ -1,4 +1,5 @@
 from django.shortcuts import render
+from .models import Tacos
 
 
 # Create your views here.
@@ -8,4 +9,4 @@ def index(request):
 
 def menu(request):
     tacos = Tacos.objects.all()
-    return render(request, 'sellapp/menu.html', {'tacos': tacos})
+    return render(request, 'sellapp/index.html', {'tacos': tacos})

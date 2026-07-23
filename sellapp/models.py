@@ -30,7 +30,7 @@ class Tacos(models.Model):
     name = models.CharField(max_length=100)
     description = models.TextField(blank=True)
     price = models.DecimalField(max_digits=6, decimal_places=2)
-    tacospicture = models.ImageField(upload_to='taco_pictures/', blank=True, null=True)
+    tacospicture = models.ImageField(upload_to='tacos_pictures/', blank=True, null=True)
     
     class Meta:
         verbose_name = 'Taco'
