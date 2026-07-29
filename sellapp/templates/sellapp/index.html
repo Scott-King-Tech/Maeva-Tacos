@@ -1,6 +1,6 @@
 {% extends 'sellapp/base.html' %}
 
-{%block content %}
+{% block content %}
        <main class="content">
 
             {% if tacos %}
@@ -26,7 +26,11 @@
                             <div class="card-body">
                                 <div class="card-title"><span>{{ taco.name }}</span><span class="price">{{ taco.price }}</span></div>
                                 <p class="card-text">{{ taco.description }}</p>
-                                <button>Add to Order</button>
+                                <form method="post" action="{% url 'add_to_cart' taco.id %}">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="quantity" value="1">
+                                    <button type="submit">Add to Order</button>
+                                </form>
                             </div>
                         </div>
 
@@ -39,22 +43,67 @@
 
             {% if tacos %}
 
-                <aside class="order-panel">
+            
+            
+            <aside class="order-panel">
                     <h3>Your Order</h3>
-                    <div class="order-empty">
-                        <div>
-                            <div class="icon">🍔</div>
-                            <p>Your cart is feeling light...</p>
+                    {% if cart_items %}
+                        <div class="order-items">
+                            {% for item in cart_items %}
+                                <div class="order-row">
+                                    <div class="order-item-thumb">
+                                        {% if item.taco.tacospicture %}
+                                            <img src="{{ item.taco.tacospicture.url }}" alt="{{ item.taco.name }}">
+                                        {% else %}
+                                            <div class="thumb-fallback">No image</div>
+                                        {% endif %}
+                                    </div>
+                                    <div class="order-item-meta">
+                                        <div class="item-title">{{ item.taco.name }}</div>
+                                        <div class="item-subtext">${{ item.subtotal|floatformat:2 }}</div>
+                                        {% if item.notes %}
+                                            <div class="item-notes">Notes: {{ item.notes }}</div>
+                                        {% endif %}
+                                        
+                                    </div>
+                                    <div class="quantity-controls">
+                                        <form method="post" action="{% url 'update_cart' item.taco.id %}" class="qty-form">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="action" value="decrease">
+                                            <button type="submit" class="qty-btn">−</button>
+                                        </form>
+                                        <span class="qty-display">{{ item.quantity }}</span>
+                                        <form method="post" action="{% url 'update_cart' item.taco.id %}" class="qty-form">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="action" value="increase">
+                                            <button type="submit" class="qty-btn">+</button>
+                                        </form>
+                                    </div>
+                                    <div class="item-actions">
+                                        <form method="post" action="{% url 'update_cart' item.taco.id %}" class="update-form">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="quantity" value="{{ item.quantity }}">
+                                            <button type="submit" class="btn-update">Update</button>
+                                        </form>
+                                        <form method="post" action="{% url 'remove_from_cart' item.taco.id %}" class="remove-form">
+                                            {% csrf_token %}
+                                            <button type="submit" class="btn-remove">Delete</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            {% endfor %}
                         </div>
-                    </div>
+                    {% else %}
+                        <div class="order-empty">
+                            <div>
+                                <div class="icon">🍔</div>
+                                <p>Your cart is feeling light...</p>
+                            </div>
+                        </div>
+                    {% endif %}
                     <div class="order-summary">
                         <div class="line"><span>Subtotal</span><span>${{ sub_total|floatformat:2 }}</span></div>
-                        <div class="line total"><span>Total</span><span>$0.00</span></div>
-                        <button class="checkout">Checkout Now</button>
-                    </div>
-                </aside>
-            
-            {% else %}
+                        <div class="line total"><span>Total</span><span>${{ sub_total|floatformat:2 }}</span></div>
                 
                 <div class="empty-menu">
                     <p>🌮 No tacos available right now!</p>
