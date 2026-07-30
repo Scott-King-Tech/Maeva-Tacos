@@ -25,6 +25,8 @@ urlpatterns = [
     path('remove-from-cart/<int:taco_id>/', views.remove_from_cart, name='remove_from_cart'),
     path('update-cart/<int:taco_id>/', views.update_cart, name='update_cart'),
     path('clear-cart/', views.clear_cart, name='clear_cart'),
+    path('checkout/', views.checkout, name='checkout'),
+    path('order-confirmation/<int:order_id>/', views.order_confirmation, name='order_confirmation'),
     path('admin/', admin.site.urls),
 ]
 

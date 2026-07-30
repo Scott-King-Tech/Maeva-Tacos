@@ -1,0 +1,39 @@
+{% extends 'sellapp/base.html' %}
+
+{% block content %}
+<div class="checkout-page">
+    <h2>Checkout</h2>
+    <p>Please complete your details to place your order.</p>
+
+    {% if cart_items %}
+        <form method="post" class="checkout-form">
+            {% csrf_token %}
+            <div>
+                <label for="customer_name">Name</label>
+                <input type="text" id="customer_name" name="customer_name" required>
+            </div>
+            <div>
+                <label for="phone">Phone</label>
+                <input type="text" id="phone" name="phone" required>
+            </div>
+            <div>
+                <label for="address">Address</label>
+                <textarea id="address" name="address"></textarea>
+            </div>
+            <button type="submit">Place Order</button>
+        </form>
+
+        <div class="summary-card">
+            <h3>Order Summary</h3>
+            {% for item in cart_items %}
+                <div>{{ item.quantity }} x {{ item.taco.name }} — ${{ item.subtotal|floatformat:2 }}</div>
+            {% endfor %}
+            <hr>
+            <div><strong>Total:</strong> ${{ sub_total|floatformat:2 }}</div>
+        </div>
+    {% else %}
+        <p>Your cart is empty.</p>
+        <a class="back-link" href="{% url 'menu' %}">Back to menu</a>
+    {% endif %}
+</div>
+{% endblock %}

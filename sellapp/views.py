@@ -8,19 +8,18 @@ from .models import Tacos, Order, OrderItem
 def index(request):
     return render(request, 'sellapp/index.html')
 
-'''def menu(request):
-    tacos = Tacos.objects.all()
-    return render(request, 'sellapp/index.html', {'tacos': tacos})'''
 
-def menu(request):
-    """Page menu avec le panier dans l'aside."""
-    tacos = Tacos.objects.all()
-    
-    # Récupérer le panier de la session
-    cart = request.session.get('cart', {})
+def get_cart_from_session(request):
+    """Return the cart stored in the session."""
+    return request.session.get('cart', {})
+
+
+def get_cart_display_data(request):
+    """Build the data used to render the cart and checkout summary."""
+    cart = get_cart_from_session(request)
     cart_items = []
     total = 0
-    
+
     for item_key, item_data in cart.items():
         taco = get_object_or_404(Tacos, id=item_data['taco_id'])
         subtotal = taco.price * item_data['quantity']
@@ -32,13 +31,23 @@ def menu(request):
             'notes': item_data.get('notes', ''),
             'subtotal': subtotal,
         })
-    
-    return render(request, 'sellapp/index.html', {
-        'tacos': tacos,
+
+    return {
         'cart_items': cart_items,
         'cart_total': total,
         'sub_total': total,
         'cart_count': sum(item['quantity'] for item in cart.values()),
+    }
+
+
+def menu(request):
+    """Page menu avec le panier dans l'aside."""
+    tacos = Tacos.objects.all()
+    cart_data = get_cart_display_data(request)
+
+    return render(request, 'sellapp/index.html', {
+        'tacos': tacos,
+        **cart_data,
     })
 
 
@@ -130,3 +139,59 @@ def clear_cart(request):
     request.session.modified = True
     messages.success(request, "Cart cleared.")
     return redirect('menu')
+
+def checkout(request):
+    """
+    Formulaire client + confirmation de commande.
+    Le panier est déjà rempli (sur la page menu).
+    """
+    cart_data = get_cart_display_data(request)
+    
+    if not cart_data['cart_items']:
+        messages.warning(request, 'Your cart is empty!')
+        return redirect('menu')
+    
+    if request.method == 'POST':
+        # Récupérer les infos du formulaire
+        customer_name = request.POST.get('customer_name')
+        phone = request.POST.get('phone')
+        address = request.POST.get('address', '')
+        
+        # Créer la commande
+        order = Order.objects.create(
+            customer_name=customer_name,
+            phone=phone,
+            address=address,
+        )
+        
+        # Copier les items du panier vers OrderItem
+        cart = get_cart_from_session(request)
+        for key, data in cart.items():
+            try:
+                taco = Tacos.objects.get(id=data['taco_id'])
+                OrderItem.objects.create(
+                    order=order,
+                    taco=taco,
+                    quantity=data['quantity'],
+                    is_spicy=data.get('is_spicy', False),
+                    notes=data.get('notes', ''),
+                )
+            except Tacos.DoesNotExist:
+                continue
+        
+        # Vider le panier
+        request.session['cart'] = {}
+        request.session.modified = True
+        
+        messages.success(request, f'Order #{order.id} placed successfully!')
+        return redirect('order_confirmation', order_id=order.id)
+    
+    return render(request, 'sellapp/checkout.html', cart_data)
+
+
+def order_confirmation(request, order_id):
+    """Page de confirmation."""
+    order = get_object_or_404(Order, id=order_id)
+    return render(request, 'sellapp/order_confirmation.html', {
+        'order': order,
+    })

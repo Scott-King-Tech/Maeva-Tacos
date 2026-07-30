@@ -1,0 +1,11 @@
+{% extends 'sellapp/base.html' %}
+
+{% block content %}
+<div class="confirmation-page">
+    <h2>Order Confirmed</h2>
+    <p>Thanks, {{ order.customer_name }}!</p>
+    <p>Your order number is <strong>#{{ order.id }}</strong>.</p>
+    <p>We will contact you soon on {{ order.phone }}.</p>
+    <a class="back-link" href="{% url 'menu' %}">Back to menu</a>
+</div>
+{% endblock %}

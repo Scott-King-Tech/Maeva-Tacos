@@ -104,6 +104,9 @@
                     <div class="order-summary">
                         <div class="line"><span>Subtotal</span><span>${{ sub_total|floatformat:2 }}</span></div>
                         <div class="line total"><span>Total</span><span>${{ sub_total|floatformat:2 }}</span></div>
+                        {% if cart_items %}
+                            <a href="{% url 'checkout' %}" class="checkout">Checkout</a>
+                        {% endif %}
                 
                 <div class="empty-menu">
                     <p>🌮 No tacos available right now!</p>
