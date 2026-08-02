@@ -23,9 +23,15 @@
         .page { max-width: 1200px; margin: 0 auto; padding: 32px 24px; }
         .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 40px; }
         .brand { font-size: 1.5rem; font-weight: 800; color: var(--accent); }
-        .menu { display: flex; gap: 24px; font-size: 0.95rem; }
-        .menu a { color: #61504b; font-weight: 500; }
-        .menu a.active { color: var(--accent); border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+        .menu { display: flex; gap: 14px; font-size: 0.95rem; align-items: center; }
+        .menu a { color: #61504b; font-weight: 600; padding: 8px 12px; border-radius: 999px; transition: all 0.2s ease; }
+        .menu a:hover { background: var(--accent-soft); color: var(--accent); }
+        body.page-home .menu a.home-link,
+        body.page-menu .menu a.menu-link {
+            background: var(--accent);
+            color: white;
+            box-shadow: 0 8px 18px rgba(176, 70, 9, 0.2);
+        }
         .nav-right { display: flex; align-items: center; gap: 14px; }
         .search { display: flex; align-items: center; gap: 10px; background: var(--white); border: 1px solid var(--border); border-radius: 999px; padding: 10px 18px; min-width: 260px; }
         .search input { border: none; outline: none; background: transparent; width: 100%; font-size: 0.95rem; }
@@ -54,7 +60,7 @@
         .order-panel { background: var(--white); border-radius: 24px; padding: 26px; border: 1px solid rgba(99, 64, 36, 0.12); box-shadow: var(--shadow); min-height: 520px; display: flex; flex-direction: column; }
         .order-panel h3 { margin: 0 0 14px; font-size: 1.05rem; }
         .order-items { display: flex; flex-direction: column; gap: 18px; margin-bottom: 20px; }
-        .order-row { display: grid; grid-template-columns: 80px minmax(0, 1.4fr) 140px 150px; gap: 12px; align-items: center; padding: 14px 12px; background: #fbf7f2; border-radius: 18px; border: 1px solid rgba(99, 64, 36, 0.08); }
+        .order-row { display: grid; grid-template-columns: 80px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 14px 12px; background: #fbf7f2; border-radius: 18px; border: 1px solid rgba(99, 64, 36, 0.08); }
         .order-item-thumb img { width: 80px; height: 80px; border-radius: 18px; object-fit: cover; }
         .thumb-fallback { width: 80px; height: 80px; border-radius: 18px; display: grid; place-items: center; background: #e7dace; color: #7a5a44; font-size: 0.8rem; text-align: center; padding: 8px; }
         .order-item-meta { display: flex; flex-direction: column; gap: 5px; }
@@ -65,16 +71,15 @@
         .qty-form { display: inline-flex; }
         .qty-btn { width: 36px; height: 36px; border: 1px solid rgba(99, 64, 36, 0.18); background: white; color: var(--text); border-radius: 12px; cursor: pointer; font-size: 1.2rem; line-height: 0.8; }
         .qty-display { min-width: 28px; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; color: var(--text); }
-        .item-actions { display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
-        .btn-update { border: none; background: #2563eb; color: white; padding: 10px 16px; border-radius: 14px; cursor: pointer; font-weight: 700; }
+        .item-actions { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
         .btn-remove { border: none; background: #dc2626; color: white; padding: 10px 16px; border-radius: 14px; cursor: pointer; font-weight: 700; }
         .remove-form { display: inline; }
         .order-empty { flex: 1; display: grid; place-items: center; color: #8c776a; }
         .order-empty .icon { font-size: 2rem; margin-bottom: 16px; }
-        .order-summary { margin-top: auto; }
-        .order-summary .line { display: flex; justify-content: space-between; color: #6f5c52; margin-bottom: 10px; }
+        .order-summary { margin-top: auto; display: flex; flex-direction: column; gap: 10px; }
+        .order-summary .line { display: flex; justify-content: space-between; color: #6f5c52; margin-bottom: 0; }
         .order-summary .total { font-weight: 800; color: var(--text); font-size: 1.05rem; }
-        .checkout { width: 100%; border: none; background: var(--accent); color: white; padding: 14px; border-radius: 14px; font-size: 1rem; font-weight: 700; cursor: pointer; margin-top: 20px; }
+        .checkout { width: 100%; max-width: 220px; margin: 10px auto 0; display: inline-flex; justify-content: center; align-items: center; border: none; background: var(--accent); color: white; padding: 14px; border-radius: 14px; font-size: 1rem; font-weight: 700; cursor: pointer; text-align: center; }
         .footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; align-items: center; padding: 24px 0 0; color: #7d6858; border-top: 1px solid rgba(99, 64, 36, 0.12); margin-top: 40px; }
         .footer-links { display: flex; gap: 18px; flex-wrap: wrap; font-size: 0.95rem; }
         .footer-links a { color: #9a7a61; }
@@ -87,12 +92,37 @@
         .checkout-form button, .back-link { display: inline-block; border: none; background: var(--accent); color: white; padding: 12px 18px; border-radius: 14px; font-weight: 700; cursor: pointer; text-align: center; }
         .summary-card { background: #fbf7f2; border-radius: 18px; padding: 18px; border: 1px solid rgba(99, 64, 36, 0.08); }
         .summary-card h3 { margin-top: 0; }
+        .summary-items { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+        .summary-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; background: var(--white); border-radius: 14px; border: 1px solid rgba(99, 64, 36, 0.08); }
+        .summary-item img { width: 60px; height: 60px; object-fit: cover; border-radius: 12px; }
+        .summary-item-fallback { width: 60px; height: 60px; border-radius: 12px; display: grid; place-items: center; background: #e7dace; color: #7a5a44; font-size: 0.8rem; text-align: center; padding: 6px; }
+        .summary-item-info { flex: 1; }
+        .summary-item-title { font-weight: 700; color: var(--text); }
+        .summary-item-meta { color: #6f5c52; font-size: 0.95rem; margin-top: 4px; }
+        .summary-total { margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(99, 64, 36, 0.12); font-size: 1.05rem; }
+        .home-page { display: flex; flex-direction: column; gap: 24px; }
+        .home-hero-card { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px; background: var(--white); border-radius: 28px; padding: 32px; box-shadow: var(--shadow); border: 1px solid rgba(99, 64, 36, 0.12); }
+        .home-label { color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8rem; margin-bottom: 10px; }
+        .home-hero-text h2 { font-size: 2rem; margin: 0 0 12px; }
+        .home-hero-text p { color: #6f5c52; line-height: 1.7; margin-bottom: 18px; }
+        .home-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+        .home-btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 18px; border-radius: 14px; font-weight: 700; }
+        .home-btn.primary { background: var(--accent); color: white; }
+        .home-btn.secondary { background: var(--accent-soft); color: var(--accent); }
+        .home-hero-image { display: grid; place-items: center; }
+        .home-image-card { width: 100%; min-height: 240px; border-radius: 24px; background: linear-gradient(135deg, #f7e1c8, #d98d4d); display: grid; place-items: center; font-size: 5rem; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.2); }
+        .home-features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+        .feature-card { background: var(--white); border-radius: 20px; padding: 20px; border: 1px solid rgba(99, 64, 36, 0.12); box-shadow: var(--shadow); }
+        .feature-card h3 { margin-top: 0; margin-bottom: 8px; color: var(--accent); }
+        .feature-card p { margin: 0; color: #6f5c52; line-height: 1.6; }
         @media (max-width: 900px) {
             .content { grid-template-columns: 1fr; }
             .nav { flex-wrap: wrap; gap: 18px; }
             .hero { padding: 26px 0 20px; }
         }
         @media (max-width: 700px) {
+            .home-hero-card { grid-template-columns: 1fr; }
+            .home-features { grid-template-columns: 1fr; }
             .order-row {
                 grid-template-columns: 1fr;
                 gap: 10px;
@@ -112,7 +142,6 @@
                 width: 42px;
                 height: 42px;
             }
-            .btn-update,
             .btn-remove {
                 flex: 1 1 140px;
                 min-width: 0;
@@ -120,22 +149,20 @@
         }
     </style>
 </head>
-<body>
+<body class="{% block body_class %}page-home{% endblock %}">
     <div class="page">
         <header class="nav">
             <div class="brand">Peace Tacos</div>
             <nav class="menu">
-                <a class="active" href="#">Menu</a>
-                <a href="#">Locations</a>
-                <a href="#">Our Story</a>
-                <a href="#">Rewards</a>
+                <a href="{% url 'home' %}" class="home-link">Home</a>
+                <a href="{% url 'menu' %}" class="menu-link">Menu</a>
             </nav>
             <div class="nav-right">
-                <div class="search">
+                <form method="get" action="{% url 'menu' %}" class="search">
                     <span>🔎</span>
-                    <input type="text" placeholder="Find your flavor...">
-                </div>
-                <button class="btn-primary">Order Now</button>
+                    <input type="text" name="q" value="{{ query|default:'' }}" placeholder="Find your flavor...">
+                </form>
+                <a href="{% url 'menu' %}" class="btn-primary">Order Now</a>
             </div>
         </header>
 

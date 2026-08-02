@@ -1,0 +1,37 @@
+{% extends 'sellapp/base.html' %}
+
+{% block body_class %}page-home{% endblock %}
+
+{% block content %}
+<div class="home-page">
+    <section class="home-hero-card">
+        <div class="home-hero-text">
+            <p class="home-label">Fresh tacos • Fast service • Made with love</p>
+            <h2>Welcome to Maeva Tacos</h2>
+            <p>Discover bold flavors, handmade tacos, and a warm experience made for every craving.</p>
+            <div class="home-actions">
+                <a href="{% url 'menu' %}" class="home-btn primary">Browse Menu</a>
+                <a href="{% url 'checkout' %}" class="home-btn secondary">Go to Checkout</a>
+            </div>
+        </div>
+        <div class="home-hero-image">
+            <div class="home-image-card">🌮</div>
+        </div>
+    </section>
+
+    <section class="home-features">
+        <div class="feature-card">
+            <h3>Signature Taste</h3>
+            <p>Enjoy tacos packed with fresh ingredients and unforgettable flavor.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Easy Ordering</h3>
+            <p>Add your favorite tacos, customize them, and checkout in seconds.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Fast Delivery</h3>
+            <p>Freshly prepared meals ready to enjoy whenever you need them.</p>
+        </div>
+    </section>
+</div>
+{% endblock %}

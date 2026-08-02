@@ -25,11 +25,22 @@
 
         <div class="summary-card">
             <h3>Order Summary</h3>
-            {% for item in cart_items %}
-                <div>{{ item.quantity }} x {{ item.taco.name }} — ${{ item.subtotal|floatformat:2 }}</div>
-            {% endfor %}
-            <hr>
-            <div><strong>Total:</strong> ${{ sub_total|floatformat:2 }}</div>
+            <div class="summary-items">
+                {% for item in cart_items %}
+                    <div class="summary-item">
+                        {% if item.taco.tacospicture %}
+                            <img src="{{ item.taco.tacospicture.url }}" alt="{{ item.taco.name }}">
+                        {% else %}
+                            <div class="summary-item-fallback">No image</div>
+                        {% endif %}
+                        <div class="summary-item-info">
+                            <div class="summary-item-title">{{ item.quantity }} × {{ item.taco.name }}</div>
+                            <div class="summary-item-meta">${{ item.subtotal|floatformat:2 }}</div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+            <div class="summary-total"><strong>Total:</strong> ${{ sub_total|floatformat:2 }}</div>
         </div>
     {% else %}
         <p>Your cart is empty.</p>

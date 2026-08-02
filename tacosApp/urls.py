@@ -20,7 +20,8 @@ from django.conf import settings
 from django.conf.urls.static import static
 
 urlpatterns = [
-    path('', views.menu, name='menu'),
+    path('', views.index, name='home'),
+    path('menu/', views.menu, name='menu'),
     path('add-to-cart/<int:taco_id>/', views.add_to_cart, name='add_to_cart'),
     path('remove-from-cart/<int:taco_id>/', views.remove_from_cart, name='remove_from_cart'),
     path('update-cart/<int:taco_id>/', views.update_cart, name='update_cart'),

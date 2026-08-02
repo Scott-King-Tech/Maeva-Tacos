@@ -1,5 +1,7 @@
 {% extends 'sellapp/base.html' %}
 
+{% block body_class %}page-menu{% endblock %}
+
 {% block content %}
        <main class="content">
 
@@ -9,8 +11,7 @@
                         <h2>Today's Selection</h2>
                         <div class="filters">
                             <span class="filter active">All</span>
-                            <span class="filter">Vegan</span>
-                            <span class="filter">Spicy</span>
+                            
                         </div>
                     </div>
                             
@@ -80,11 +81,6 @@
                                         </form>
                                     </div>
                                     <div class="item-actions">
-                                        <form method="post" action="{% url 'update_cart' item.taco.id %}" class="update-form">
-                                            {% csrf_token %}
-                                            <input type="hidden" name="quantity" value="{{ item.quantity }}">
-                                            <button type="submit" class="btn-update">Update</button>
-                                        </form>
                                         <form method="post" action="{% url 'remove_from_cart' item.taco.id %}" class="remove-form">
                                             {% csrf_token %}
                                             <button type="submit" class="btn-remove">Delete</button>
@@ -107,11 +103,7 @@
                         {% if cart_items %}
                             <a href="{% url 'checkout' %}" class="checkout">Checkout</a>
                         {% endif %}
-                
-                <div class="empty-menu">
-                    <p>🌮 No tacos available right now!</p>
-                    <p>Check back soon for delicious new additions.</p>
-                </div>
+                    </div>
             {% endif %}
 
                 

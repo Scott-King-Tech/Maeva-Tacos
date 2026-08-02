@@ -6,7 +6,7 @@ from .models import Tacos, Order, OrderItem
 # Create your views here.
 
 def index(request):
-    return render(request, 'sellapp/index.html')
+    return render(request, 'sellapp/home.html')
 
 
 def get_cart_from_session(request):
@@ -42,11 +42,18 @@ def get_cart_display_data(request):
 
 def menu(request):
     """Page menu avec le panier dans l'aside."""
-    tacos = Tacos.objects.all()
+    query = request.GET.get('q', '').strip()
+
+    if query:
+        tacos = Tacos.objects.filter(name__icontains=query)
+    else:
+        tacos = Tacos.objects.all()
+
     cart_data = get_cart_display_data(request)
 
     return render(request, 'sellapp/index.html', {
         'tacos': tacos,
+        'query': query,
         **cart_data,
     })
 
