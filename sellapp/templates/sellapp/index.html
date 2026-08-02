@@ -30,6 +30,11 @@
                                 <form method="post" action="{% url 'add_to_cart' taco.id %}">
                                     {% csrf_token %}
                                     <input type="hidden" name="quantity" value="1">
+                                    <label style="display:flex; align-items:center; gap:8px; margin:10px 0; font-size:0.9rem; color:#6f5c52;">
+                                        <input type="checkbox" name="is_spicy" value="on">
+                                        With chili / spicy
+                                    </label>
+                                    <textarea name="notes" rows="2" placeholder="Notes (optional)" style="width:100%; border:1px solid #e3d7c8; border-radius:10px; padding:8px; margin-bottom:10px;"></textarea>
                                     <button type="submit">Add to Order</button>
                                 </form>
                             </div>
@@ -62,6 +67,11 @@
                                     <div class="order-item-meta">
                                         <div class="item-title">{{ item.taco.name }}</div>
                                         <div class="item-subtext">${{ item.subtotal|floatformat:2 }}</div>
+                                        {% if item.is_spicy %}
+                                            <div class="item-notes">Spicy: Yes</div>
+                                        {% else %}
+                                            <div class="item-notes">Spicy: No</div>
+                                        {% endif %}
                                         {% if item.notes %}
                                             <div class="item-notes">Notes: {{ item.notes }}</div>
                                         {% endif %}

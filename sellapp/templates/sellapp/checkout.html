@@ -1,5 +1,7 @@
 {% extends 'sellapp/base.html' %}
 
+{% block body_class %}page-menu{% endblock %}
+
 {% block content %}
 <div class="checkout-page">
     <h2>Checkout</h2>
@@ -35,6 +37,7 @@
                         {% endif %}
                         <div class="summary-item-info">
                             <div class="summary-item-title">{{ item.quantity }} × {{ item.taco.name }}</div>
+                            <div class="summary-item-meta">Spicy: {% if item.is_spicy %}Yes{% else %}No{% endif %}</div>
                             <div class="summary-item-meta">${{ item.subtotal|floatformat:2 }}</div>
                         </div>
                     </div>
