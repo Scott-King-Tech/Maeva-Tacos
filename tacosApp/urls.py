@@ -29,6 +29,14 @@ urlpatterns = [
     path('checkout/', views.checkout, name='checkout'),
     path('order-confirmation/<int:order_id>/', views.order_confirmation, name='order_confirmation'),
     path('admin/', admin.site.urls),
+#   # Alipay payment URLs
+
+    path('payment/alipay/<int:order_id>/', views.pay_with_alipay, name='pay_with_alipay'),
+    path('payment/alipay/return/', views.alipay_return, name='alipay_return'),
+    path('payment/alipay/notify/', views.alipay_notify, name='alipay_notify'),
+    
+    # Success page
+    path('payment/success/<int:order_id>/', views.payment_success, name='payment_success'),
 ]
 
 if settings.DEBUG:

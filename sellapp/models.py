@@ -50,6 +50,7 @@ class Order(models.Model):
     customer_name = models.CharField(max_length=100)
     phone = models.CharField(max_length=20)
     address = models.TextField(blank=True)
+    payment_method = models.CharField(max_length=20, default='cash')
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='pending')
     is_paid = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
@@ -83,3 +84,51 @@ class OrderItem(models.Model):
     @property
     def subtotal(self):
         return self.taco.price * self.quantity
+
+# sellapp/models.py
+
+# ... (tes modèles existants : User, Chef, Tacos, Order, OrderItem) ...
+
+class Payment(models.Model):
+    """
+    Paiement pour une commande.
+    """
+    PAYMENT_METHODS = [
+        ('cash', 'Cash on Delivery'),
+        ('alipay', 'Alipay'),
+    ]
+    
+    PAYMENT_STATUS = [
+        ('pending', 'Pending'),
+        ('completed', 'Completed'),
+        ('failed', 'Failed'),
+        ('refunded', 'Refunded'),
+    ]
+    
+    order = models.OneToOneField(
+        Order, 
+        on_delete=models.CASCADE,
+        related_name='payment'
+    )
+    amount = models.DecimalField(max_digits=8, decimal_places=2)
+    payment_method = models.CharField(
+        max_length=20, 
+        choices=PAYMENT_METHODS,
+        default='cash'
+    )
+    status = models.CharField(
+        max_length=20,
+        choices=PAYMENT_STATUS,
+        default='pending'
+    )
+    transaction_id = models.CharField(max_length=100, blank=True)
+    alipay_trade_no = models.CharField(max_length=100, blank=True)
+    paid_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    
+    class Meta:
+        verbose_name = 'Payment'
+        verbose_name_plural = 'Payments'
+    
+    def __str__(self):
+        return f"Payment #{self.id} - Order #{self.order.id} - {self.get_status_display()}"

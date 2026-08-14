@@ -129,3 +129,24 @@ MEDIA_ROOT = BASE_DIR / 'media'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 AUTH_USER_MODEL = 'sellapp.User'
+
+# ========== ALIPAY CONFIGURATION ==========
+
+# Ton App ID 
+ALIPAY_APP_ID = '2021006179619984'
+
+# Lis ta clé privée depuis le fichier
+with open('alipay_keys/alipay_private_key.pem') as f:
+    ALIPAY_PRIVATE_KEY = f.read()
+
+# La clé publique qu'Alipay t'a donnée (étape 6)
+ALIPAY_PUBLIC_KEY =  '''MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAir3zPB0xy168VGs/3odC5UwvZiFhJXMTWMGrbEz37DjWDHy3xlztTiU11kduGHKRFbXIfmWLSRndc7fGmt/RaPw7y0cqfH8bOXVaqYfbAJE+ZOdBbkQ6tkUnEIA0SzspmTiuEa76/eaYcIyfCzmX5A/qR6MtphEF77P8Fi4SFaVOKPeWmnkl5iVr1BsvxQWrD5cOOi4UwKo89iitbJVjZ66b0DlDAfr98h28UO/xVcK3ql/IfBxX6OsWGz0F2I/aKXgpQo0cy5y+SgTZDUavGJ5cjUfRavUo3M1OLp1rz+riOm87b0cxVWKNddxws2Ox2vXDW6P6ZE5Emhsfna2U/wIDAQAB'''
+
+# Mode test (True) ou production (False)
+ALIPAY_SANDBOX = True
+
+# URL où le client revient après paiement
+ALIPAY_RETURN_URL = 'http://127.0.0.1:8000/payment/alipay/return/'
+
+# URL où Alipay notifie ton serveur (on verra ngrok après)
+ALIPAY_NOTIFY_URL = 'http://127.0.0.1:8000/payment/alipay/notify/'
