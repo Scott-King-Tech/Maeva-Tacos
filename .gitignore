@@ -1,0 +1,40 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Django stuff
+*.log
+local_settings.py
+db.sqlite3
+media/
+media/*
+alipay_keys/
+*.sqlite3
+
+# Virtual environments
+vritual/
+venv/
+ENV/
+env/
+pip-wheel-metadata/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+
+# Editor directories and files
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+.DS_Store
+
+# Environment variables
+.env
+*.env
+
+# Test / coverage
+.pytest_cache/
+coverage.xml

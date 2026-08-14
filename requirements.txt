@@ -1,0 +1,10 @@
+Django==4.0
+python-alipay-sdk==3.4.0
+Pillow==12.3.0
+cryptography==50.0.0
+pycryptodomex==3.23.0
+sqlparse==0.5.5
+asgiref==3.11.1
+tzdata==2026.2
+pyOpenSSL==26.4.0
+cffi==2.1.0
